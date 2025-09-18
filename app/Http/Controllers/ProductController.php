@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\Session;
 
 class ProductController extends Controller
 {
+    // Halaman Awal User
+    public function home() {
+        $products = Product::all();
+
+        return view('home', compact('products'));
+    }
 
     // Halaman Catalog Product User
     public function user() {
@@ -16,25 +22,14 @@ class ProductController extends Controller
 
         return view('catalog', compact('products'));
     }
-
-    // Halaman Detail Product User
-    // public function detail($id) {
-    //     $products = Product::find($id);
-    //     return view('detail',['products'=>$products]);
-    // }    
+  
     public function detail(Request $request,$id){
         $products = Product::find($id);
         $details = Detail::find($id);
 
         return view('detail', compact('products', 'details'));
     }
-    // public function detail($id) {
-    //     $products = Product::find($id);
-    //     $details = $products->details; // Mengambil detail produk terkait
     
-    //     return view('detail', ['products' => $products, 'details' => $details]);
-    // }
-
     // Halaman Content Product Admin
     public function index() {
         $items = Product::all();
@@ -46,47 +41,66 @@ class ProductController extends Controller
 
     // Menyimpan gambar
     public function store(Request $request) {
-    $data = $request->all();
-
-    if ($request->hasFile('image')) {
-        $data['image'] = $request->file('image')->store('product', 'public');
-    } else {
-        $data['image'] = ''; 
-    }
-
-    // Hapus kunci 'updated_at' dari array 
-    unset($data['updated_at']);
-
-    // create data
-    Product::create($data);
-
-    return redirect()->route('contentProduct.index');
+        // Ambil semua data dari form
+        $data = $request->all();
     
-    }
-
-    public function update(Request $request,$id){
-        $data = Product::find($id);
-
-        return view('admin.process.updateProduct', compact('data'));
-    }
-
-    public function updated(Request $request,$id){
-        $data = $request->except('_token');
-
+        // Menangani file gambar yang di-upload
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('product', 'public');
         } else {
-            $data['image'] = ''; 
+            $data['image'] = ''; // Jika tidak ada gambar, kosongkan nilai image
         }
     
-        // Hapus kunci 'updated_at' dari array 
+        // Menambahkan kategori ke data produk
+        $data['category'] = $request->category;
+    
         unset($data['updated_at']);
     
-        // update data
-        Product::whereId($id)->update($data);
+        // simpan produk baru
+        Product::create($data);
     
+        // Redirect ke halaman produk
         return redirect()->route('contentProduct.index');
-        
+    }
+    
+
+    public function update(Request $request, $id) {
+        // get data berdasarkan id
+        $data = Product::find($id);
+
+        if (!$data) {
+            return redirect()->route('contentProduct.index')->withErrors('Product not found.');
+        }
+
+        $categories = Product::select('category')->distinct()->get();
+
+        return view('admin.process.updateProduct', compact('data', 'categories'));
+    }
+    
+
+    public function updated(Request $request, $id) {
+        $data = Product::find($id);
+
+        if (!$data) {
+            return redirect()->route('contentProduct.index')->withErrors('Product not found.');
+        }
+
+        $updatedData = $request->except('_token');
+
+        if ($request->hasFile('image')) {
+            $updatedData['image'] = $request->file('image')->store('product', 'public');
+        } else {
+            $updatedData['image'] = $data->image; 
+        }
+
+        // add kategori
+        $updatedData['category'] = $request->category;
+
+        unset($updatedData['updated_at']);
+
+        $data->update($updatedData);
+
+        return redirect()->route('contentProduct.index');
     }
 
     public function delete(Request $request,$id){

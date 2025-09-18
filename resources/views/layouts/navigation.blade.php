@@ -15,14 +15,8 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('contentCatalog.index')" :active="request()->routeIs('contentCatalog.index')">
-                        {{ __('Catalog') }}
-                    </x-nav-link>
                     <x-nav-link :href="route('contentProduct.index')" :active="request()->routeIs('contentProduct.index')">
-                        {{ __('Product') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('detailProduct.index')" :active="request()->routeIs('detailProduct.index')">
-                        {{ __('Detail') }}
+                        {{ __('About Menu Product') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -31,7 +25,7 @@
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-100 bg-orange-900 hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-100 bg-yellow-800 hover:text-amber-300 focus:outline-none transition ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -79,14 +73,8 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('contentCatalog.index')" :active="request()->routeIs('contentCatalog.index')">
-                {{ __('Catalog') }}
-            </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('contentProduct.index')" :active="request()->routeIs('contentProduct.index')">
                 {{ __('Product') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('detailProduct.index')" :active="request()->routeIs('detailProduct.index')">
-                {{ __('Detail') }}
             </x-responsive-nav-link>
         </div>
 

@@ -14,13 +14,13 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans selection:bg-stone-500 selection:text-white" style="background-color: #E1DDD9; antialiased">
+    <body class="font-sans selection:bg-stone-500 selection:text-white bg-amber-300">
         <div class="min-h-screen flex flex-col sm:justify-center items-center px-10 mx-auto p-0">
             <div>
                 <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-orange-900 shadow-md overflow-hidden rounded-lg">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-yellow-800 shadow-md overflow-hidden rounded-lg">
                 {{ $slot }}
             </div>
         </div>

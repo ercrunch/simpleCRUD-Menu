@@ -13,14 +13,4 @@ class Detail extends Model
     {
         return $this->belongsTo(Product::class, 'product_id');
     }
-
-    protected $fillable = [
-        'product_id',
-        'color_img_1',
-        'color_img_2',
-        'color_img_3',
-        'detail_img_1',
-        'detail_img_2',
-        'detail_img_3'
-    ];
 }

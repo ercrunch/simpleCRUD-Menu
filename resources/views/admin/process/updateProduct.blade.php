@@ -33,6 +33,20 @@
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
+                    <!-- Product Category -->
+                    <div class="mt-4">
+                        <x-input-label for="category" :value="__('Category')" />
+                        <select id="category" name="category" class="block mt-1 w-full" required>
+                            <option value="" disabled selected>Select Category</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->category }}" {{ $data->category == $category->category ? 'selected' : '' }}>
+                                    {{ $category->category }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('category')" class="mt-2" />
+                    </div>
+
                     <!-- Product Price -->
                     <div class="mt-4">
                         <x-input-label for="price" :value="__('Price')" />

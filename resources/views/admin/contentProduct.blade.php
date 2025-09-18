@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Content of Product') }}
+            {{ __('Content of Menu Product') }}
         </h2>
     </x-slot>
 
@@ -15,11 +15,12 @@
                         <table class="min-w-full divide-y divide-gray-200">
                         <thead>
                             <tr>
-                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Name of Product</th>
-                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Price</th>
-                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Image</th>
-                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Description</th>
-                            <th scope="col" class="px-6 py-3 text-end text-xs font-medium text-gray-500 uppercase">Action</th>
+                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-black uppercase">Name of Product</th>
+                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-black uppercase">Price</th>
+                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-black uppercase">Image</th>
+                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-black uppercase">Description</th>
+                            <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-black uppercase">Category</th>
+                            <th scope="col" class="px-6 py-3 text-end text-xs font-medium text-black uppercase">Action</th>
                             </tr>
                         </thead>
 
@@ -31,6 +32,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">Rp{{ number_format($item->price, 2, ',', '.') }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800" style="max-width: 100px; overflow: hidden; text-overflow: ellipsis;"><img src="{{ url('storage/' .$item->image) }}" alt="Pict of Product"></td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800" style="max-width: 200px; white-space: pre-wrap; text-align: justify;">{{ $item->description }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800" style="max-width: 200px; white-space: pre-wrap; text-align: justify;">{{ $item->category }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium flex gap-2">
                                     <a href="{{ route('updateProduct.update', ['id' => $item->id]) }}" class="inline-flex items-center gap-x-2 ml-auto text-sm font-semibold rounded-lg border border-transparent text-blue-600 hover:text-blue-800 disabled:opacity-50 disabled:pointer-events-none">Update</a>
                                     <form id="delete-form-{{ $item->id }}" action="{{ route('deleteProduct.delete', ['id' => $item->id]) }}" method="POST">
@@ -47,7 +49,7 @@
 
                     <!-- Button Tambah baru - -->
                     <div class="flex items-center justify-end mt-2">
-                        <a class="inline-block px-3 py-2 bg-orange-900 rounded-lg text-sm sm:text-base text-white hover:text-stone-500 " href="/add-new-product">
+                        <a class="inline-block px-3 py-2 bg-yellow-800 rounded-lg text-sm sm:text-base text-white hover:text-stone-500 " href="/add-new-product">
                             + Add 
                         </a>
                     </div>

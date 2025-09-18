@@ -20,13 +20,13 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased" style="background-color: #E1DDD9;">
+    <body class="font-sans antialiased bg-amber-300">
         <div class="min-h-screen ">
             @include('layouts.navigation')
 
             <!-- Page Heading -->
             @if (isset($header))
-                <header class="bg-orange-950 shadow">
+                <header class="bg-yellow-800 shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
@@ -40,7 +40,7 @@
         </div>
         
         <footer class="py-16 text-center text-sm text-black dark:text-black/70">
-            <strong><i>just.in.case</i></strong>
+            <strong><i>Hadi Kitchen</i></strong>
         </footer>
         
 

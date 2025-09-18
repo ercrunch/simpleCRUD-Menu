@@ -33,6 +33,17 @@
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
+                    <!-- Product Category -->
+                    <div class="mt-4">
+                        <x-input-label for="category" :value="__('Category')" />
+                        <select id="category" class="block mt-1 w-full" name="category" required>
+                            <option value="Salad" {{ old('category') == 'short wallet' ? 'selected' : '' }}>Salad</option>
+                            <option value="Toast" {{ old('category') == 'long wallet' ? 'selected' : '' }}>Toast</option>
+                            <option value="Smoothies" {{ old('category') == 'card holder' ? 'selected' : '' }}>Smoothies</option>
+                        </select>
+                        <x-input-error :messages="$errors->get('category')" class="mt-2" />
+                    </div>
+
                     <!-- Product Price -->
                     <div class="mt-4">
                         <x-input-label for="price" :value="__('Price')" />
